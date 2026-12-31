@@ -6,9 +6,15 @@ AveMaria adds an **Enhanced** pitch-correction mode to the Audota AVE-100 vocal 
 
 On 31 December 2026, the owner installed AveMaria v1.0, based on factory firmware V1.2.0, on one AVE-100 and confirmed that audio worked and both modes were selectable. **Stock** remains the default at power-up.
 
-**This repository contains the C11 controller and four-point cubic Hermite interpolator.** To process audio, you supply a pitch detector, a pitch shifter and wet/dry routing. The device integration, firmware images, updater and private recordings are excluded. There is no installable pedal update in this repository.
+## Install AveMaria on an AVE-100
 
-## Run the tests
+**[Build, simulate and install AveMaria v1.0](docs/INSTALL.md)** using Windows x64, Python 3.13, Zig 0.14.1 and a WebHID browser. You supply the original Audota V1.2.0 package. The build runs locally and checks the result against the hardware-tested image. No firmware images are distributed here.
+
+The [WebHID flasher](flasher/) includes a simulator and a separate physical installer. A physical update can erase the application. Recovery after an interrupted erase is unverified.
+
+For other audio hosts, use the standalone C11 controller and four-point cubic Hermite interpolator below. Supply your own pitch detector, pitch shifter and wet/dry routing.
+
+## Run the standalone DSP tests
 
 Run these commands from the repository root in a Unix-like shell with GCC or Clang.
 
@@ -59,6 +65,6 @@ Released under the [MIT License](LICENSE).
 
 - Jonno Downes' [AVE-100 boot & firmware research](https://github.com/jonnosan/jtx-undocumented-midi-details/blob/6ffefd11af599ae7cf35f268bc98a4d71ac08499/ave-100/boot-and-firmware.md) helped map the platform's audio signal path.
 - [AVE-100 MIDI++](https://github.com/jonnosan/ave100-midiplusplus/blob/827e7126da72092405737aa6c9efe6470fb9106e/README.md) explores MIDI pitch control on the same hardware.
-- [jtx-panel-kit](https://github.com/jonnosan/jtx-panel-kit/blob/0693c2a70d3d627b7edf38729a9a1d5413f0f5dd/src/install/send.ts) informed the separate, non-public device updater.
+- The WebHID adapter uses code from MIDI++ and [jtx-panel-kit](https://github.com/jonnosan/jtx-panel-kit/blob/0693c2a70d3d627b7edf38729a9a1d5413f0f5dd/src/install/send.ts). See the [MIT notices](flasher/LICENSE.txt).
 
 AveMaria is an independent project and is not affiliated with Audota. The public C11 DSP library has no dependency on any of the projects above.

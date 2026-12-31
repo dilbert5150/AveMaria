@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AveMaria v1.0 · AVE-100 | USB identification</title>
+<style>
+body{background:#111719;color:#eef3f1;font:16px/1.55 system-ui;margin:0}
+main{max-width:680px;margin:6vh auto;padding:24px}
+a,strong{color:#ffb06a}header{display:flex;justify-content:space-between;font:700 13px monospace}
+section{padding:22px;border:1px solid #394649;border-radius:12px;background:#1a2225}
+button{background:#ffad60;color:#241708;border:0;border-radius:6px;padding:12px;font:600 16px system-ui;cursor:pointer}
+button:disabled{opacity:.55}output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:16px}
+p{color:#bccac7}
+</style>
+<main>
+<header>AveMaria v1.0 / AVE-100 <strong>READ ONLY</strong></header>
+<h1>Identify the bootloader</h1>
+<p>This page communicates with a real device. It sends a wake report and an identity query, checks the response and closes the connection. It cannot install firmware or restart the unit.</p>
+<p>Use desktop Chrome or Edge. Close other updaters. With the unit already in update mode, choose the 64-byte Bootloader interface when prompted. If the wrong interface is selected, try the other Bootloader entry.</p>
+<section>
+<button id="identify" disabled>Choose device and identify</button>
+<output id="result" role="status">No device opened.</output>
+</section>
+<p>The version fields describe the bootloader, not the installed application.</p>
+<a href="simulation.html">Return to offline simulation</a>
+</main>
+<script src="diagnostic.js"></script>
+</html>

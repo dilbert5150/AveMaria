@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AveMaria v1.0 · AVE-100 | Firmware rehearsal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111719;color:#eef3f1;font:16px/1.55 system-ui}
+main{max-width:740px;margin:6vh auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;font:700 13px monospace;letter-spacing:.08em}
+strong{color:#ffb06a}h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:36px 0 12px}
+p,small{color:#bccac7}section{border:1px solid #394649;border-radius:12px;padding:22px;margin-top:24px;background:#1a2225}
+label{display:block;font-weight:600;margin-bottom:8px}input{width:100%;margin-bottom:20px}
+button,input::file-selector-button{font:600 15px system-ui;padding:12px;border:1px solid #607472;border-radius:6px;color:inherit;background:#253234;cursor:pointer}
+input::file-selector-button{margin-right:12px;color:#eef3f1}button:first-child{background:#ffad60;color:#241708;border-color:#ffad60}
+.actions{display:flex;flex-wrap:wrap;gap:10px}button:disabled{opacity:.48;cursor:default}
+progress{display:block;accent-color:#ffad60;width:100%;height:12px;margin:24px 0 12px}
+output{overflow-wrap:anywhere}code{font:13px monospace;overflow-wrap:anywhere;color:#b8d2ce}summary{cursor:pointer}details{margin-top:22px}
+</style>
+<main>
+<header>AveMaria v1.0 / AVE-100 <strong>SIMULATION</strong></header>
+<h1>Rehearse a firmware transfer</h1>
+<p>Choose a local MR file. This page checks its SHA-256 and sends each block to a simulated bootloader. It cannot access USB or change the device.</p>
+<a style="color:#ffb06a" href="diagnostic.html">Read-only USB diagnostic</a> ·
+<a style="color:#ffb06a" href="physical.html">Physical firmware update</a>
+<section>
+<label for="file">Firmware package</label>
+<input id="file" type="file" accept=".mr">
+<div class="actions">
+<button id="enhanced" disabled>Simulate AveMaria v1.0</button>
+<button id="stock" disabled>Simulate Stock 1.2.0 restore</button>
+<button id="stop" disabled>Cancel before start</button>
+</div>
+<progress id="bar" value="0" max="1" aria-label="Confirmed blocks"></progress>
+<output id="status" role="status">Waiting for a file.</output>
+</section>
+<details><summary>Approved images and SHA-256</summary><p>AveMaria v1.0 · 921 blocks<br><code id="enhancedHash"></code></p><p>Stock 1.2.0 · 911 blocks<br><code id="stockHash"></code></p></details>
+<p><small>A successful simulation does not verify physical startup or recovery. No files are uploaded.</small></p>
+</main>
+<script src="flasher.js"></script>
+<script src="ui.js"></script>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AveMaria v1.0 · AVE-100 | Physical transfer</title>
+<style>
+body{max-width:680px;margin:6vh auto;padding:24px;background:#111719;color:#eef3f1;font:16px/1.55 system-ui}
+strong,output{color:#ffb06a}fieldset,section{padding:20px;margin:20px 0;border:1px solid #536365;border-radius:12px}
+label,output,code{display:block;margin:12px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+button,input,select{font:inherit;padding:6px;max-width:100%}button:enabled{cursor:pointer}button:disabled{opacity:.55}
+</style>
+<main>
+<strong id="gate">PHYSICAL DEVICE · FIRMWARE UPDATE</strong>
+<h1>AveMaria v1.0 · AVE-100</h1>
+<p>Start may erase the application. Close other tabs and updaters. Connect only one unit. Browser locks cannot exclude other applications.</p>
+<fieldset id="setup" disabled>
+<legend>Verify package</legend>
+<label>Action <select id="target"><option value="">Choose…</option><option value="stock">Restore Stock 1.2.0</option><option value="enhanced">Install AveMaria v1.0</option></select></label>
+<input aria-label="Firmware package" type="file" id="package" accept=".mr">
+<button disabled id="choose">Connect</button>
+</fieldset>
+<code id="summary"></code>
+<output id="message" role="status">No device access.</output>
+<section id="confirmation" hidden>
+<strong>AVE-100 · mode B · B1.0.0 × 3</strong>
+<p>Once started, the transfer cannot be cancelled. A failed transfer may require service.</p>
+<button id="start" disabled>Flash</button> <button id="cancel">Cancel</button>
+</section>
+<section hidden id="checks">
+<h2>Verify restart</h2>
+<p>Bootloader disconnect alone does not prove a successful boot. Check the same unit against the Stock baseline.</p>
+<label><input type="checkbox" id="boot"> Normal startup and panel response</label>
+<label><input type="checkbox" id="audio"> Audio passes normally</label>
+<label><input type="checkbox" id="usb"> AVE-100 returned as a USB audio device</label>
+<button id="pass" disabled>Confirm observations</button> <button id="fail">Failed or uncertain</button>
+</section>
+</main>
+<script src="flasher.js"></script>
+<script src="physical.js"></script>
+</html>

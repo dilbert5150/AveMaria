@@ -15,7 +15,7 @@ This file gives AI coding agents (Codex, Claude Code, Antigravity, Cursor, etc.)
 
 AveMaria is a standalone, dependency-free **C11 vocal pitch-correction controller and four-point Cubic Hermite interpolator**, originally built as an Enhanced auto-tune mode for the **Audota AVE-100** vocal pedal.
 
-This public repository contains **only the clean-room DSP core and tests** — no pitch detector, no full pitch shifter, no vendor firmware, and no flashing tools.
+The public tree includes the standalone DSP, AVE-100 integration, local builder and WebHID tools. See [installation and offline checks](docs/INSTALL.md). Stock firmware must be supplied locally.
 
 ### Repository Map
 
@@ -87,7 +87,7 @@ Whenever you modify algorithm logic in `src/avemaria.c`, verify all of the follo
 
 ## 4. Clean-Room & Contribution Rules
 
-- **Never commit** proprietary vendor firmware (`.mr`, `.bin`, `.elf`, `.exe`), disassembly, firmware memory addresses, updater/flasher tools, or copyrighted/private audio recordings.
+- **Never commit** vendor files, firmware images, compiled outputs, disassembly or private recordings. Keep version-specific addresses confined to device integration and the builder. Preserve the flasher's MIT notices, identity checks and exact image hashes. Test changes with the simulator and mocks. A physical write requires separate explicit authorization.
 - Keep `src/avemaria.c` self-contained, deterministic, and dependency-free.
 - Separate claims clearly in PRs/docs: synthetic controller tests vs. offline audio emulation vs. physical hardware measurements.
 
