@@ -1,0 +1,41 @@
+# Private lab, vendor inputs, recordings and compiled application images
+/lab/
+/flasher/
+/out/
+/docs/history/
+/docs/internal/
+# Device-specific integration and lab-dependent checks remain private.
+/src/ave_c.c
+/src/ave_scheduler.h
+/src/ave_standalone.ld
+/src/build_app.ps1
+/test/*.py
+/test/*.cjs
+/local/
+*.o
+*.npy
+*.zip
+*.pyc
+.venv/
+AVE-100_Update*/
+*.exe
+*.mr
+*.bin
+*.elf
+*.hex
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.aif*
+*.gpr
+*.rep/
+*.gzf
+*.i64
+*.idb
+__pycache__/
+
+# Local binaries from the public test and smoke-test commands
+/test_avemaria
+/smoke
